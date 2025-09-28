@@ -99,8 +99,7 @@ def test(model, test_loader):
             reconstructed = model.decoder(z)
             results.append(nn.MSELoss()(out, batch))
     return torch.stack(results).mean()
-            # results.append(torch.mean((batch - reconstructed)**2, axis=1))
-    # return sum(results) / len(results)
+
 
 
 def load_data(partition_id):
@@ -115,23 +114,23 @@ def load_data(partition_id):
     # elif(partition_id == 3):
     #     fds = pd.read_csv("./hai-23.05/hai-train4.csv")
     if(partition_id == 0):
-        fds = pd.read_csv("./seperated_data/_9_clients_horizontal/part1.csv")
+        fds = pd.read_csv("D:\Mobina\university\project\HAI_dataset\seperated\9_client\part1.csv")
     elif(partition_id == 1):
-        fds = pd.read_csv("./seperated_data/_9_clients_horizontal/part2.csv")
+        fds = pd.read_csv("D:\Mobina\university\project\HAI_dataset\seperated\9_client\part2.csv")
     elif(partition_id == 2):
-        fds = pd.read_csv("./seperated_data/_9_clients_horizontal/part3.csv")
+        fds = pd.read_csv("D:\Mobina\university\project\HAI_dataset\seperated\9_client\part3.csv")
     elif(partition_id == 3):
-        fds = pd.read_csv("./seperated_data/_9_clients_horizontal/part4.csv")
+        fds = pd.read_csv("D:\Mobina\university\project\HAI_dataset\seperated\9_client\part4.csv")
     elif(partition_id == 4):
-        fds = pd.read_csv("./seperated_data/_9_clients_horizontal/part5.csv")
+        fds = pd.read_csv("D:\Mobina\university\project\HAI_dataset\seperated\9_client\part5.csv")
     elif(partition_id == 5):
-        fds = pd.read_csv("./seperated_data/_9_clients_horizontal/part6.csv")
+        fds = pd.read_csv("D:\Mobina\university\project\HAI_dataset\seperated\9_client\part6.csv")
     elif(partition_id == 6):
-        fds = pd.read_csv("./seperated_data/_9_clients_horizontal/part7.csv")
+        fds = pd.read_csv("D:\Mobina\university\project\HAI_dataset\seperated\9_client\part7.csv")
     elif(partition_id == 7):
-        fds = pd.read_csv("./seperated_data/_9_clients_horizontal/part8.csv")
+        fds = pd.read_csv("D:\Mobina\university\project\HAI_dataset\seperated\9_client\part8.csv")
     else:
-        fds = pd.read_csv("./seperated_data/_9_clients_horizontal/part9.csv")
+        fds = pd.read_csv("D:\Mobina\university\project\HAI_dataset\seperated\9_client\part9.csv")
 
     FINAL_COLUMNS = fds.columns.drop([TIMESTAMP_FIELD])
     FINAL_COLUMNS = FINAL_COLUMNS.drop(DROP_FIELD)
@@ -157,10 +156,8 @@ def load_data(partition_id):
 
         for colnam in FINAL_COLUMNS[:3]:
             temp[colnam] = denoise_wavelet(df[colnam], method='BayesShrink',  sigma=0.1)
-            #temp[colnam] = denoise_wavelet(df[colnam], method='VisuShrink', wavelet_levels=3, sigma=0.1)
         for colnam in FINAL_COLUMNS[3:]:
             temp[colnam] = denoise_wavelet(df[colnam], method='BayesShrink',  sigma=0.4)
-            #temp[colnam] = denoise_wavelet(df[colnam], method='VisuShrink', wavelet_levels=3, sigma=0.1) 
         return temp
 
     fds = dataframe_DN(fds)
